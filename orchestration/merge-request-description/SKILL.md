@@ -15,6 +15,8 @@ Read the host from `git remote get-url origin`. A `github.com` URL is GitHub. An
 
 Describe the current branch against its parent, unless the user or the calling skill names the branches. Named branches are used as given, without asking.
 
+No branch, or a branch that does not look right, usually means the user wants `HEAD` against `$default` (normally `origin/master` or `origin/main`). That covers a detached `HEAD` (`git branch --show-current` prints nothing), sitting on the default branch itself, or a branch whose diff does not match what the user describes. Use `HEAD` against `$default`, skip the closest-branch search, and say which base you used. There is no merge request branch, so skip the pushed-commits check under Gather. When even `HEAD` against `$default` does not match the request, ask.
+
 Git does not record a parent. Take the closest remote branch: the one the current branch is fewest commits ahead of. Skip branches that already contain the current branch.
 
 ```bash
